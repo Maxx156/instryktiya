@@ -1,0 +1,645 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Интерактивная инструкция · Как создать веб-проект</title>
+    <!-- Google Fonts & Font Awesome -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--bg-page);
+            color: var(--text-primary);
+            transition: background 0.25s ease, color 0.2s ease;
+            line-height: 1.5;
+            padding: 2rem 1.5rem;
+        }
+
+        /* CSS переменные (светлая тема по умолчанию) */
+        :root {
+            --bg-page: #f4f7fb;
+            --card-bg: #ffffff;
+            --text-primary: #1a2c3e;
+            --text-secondary: #2c3e50;
+            --text-muted: #5b6e8c;
+            --border-light: #e2edf2;
+            --accent: #2c7da0;
+            --accent-hover: #1f5e7a;
+            --accent-soft: #d4eaf1;
+            --progress-bg: #e0e9f0;
+            --step-shadow: 0 6px 14px rgba(0, 0, 0, 0.03), 0 2px 4px rgba(0, 0, 0, 0.05);
+            --complete-check: #2c7da0;
+            --btn-secondary-bg: #eef2f6;
+            --btn-secondary-hover: #e2e8f0;
+            --success-bg: #e0f2e9;
+            --success-text: #1f6e43;
+        }
+
+        /* Тёмная тема */
+        body.dark {
+            --bg-page: #121826;
+            --card-bg: #1e293b;
+            --text-primary: #edf2f7;
+            --text-secondary: #cbd5e6;
+            --text-muted: #94a3b8;
+            --border-light: #2d3a4e;
+            --accent: #5fa7c2;
+            --accent-hover: #7fb9d1;
+            --accent-soft: #2a3a4a;
+            --progress-bg: #2d3a4a;
+            --step-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+            --btn-secondary-bg: #2d3748;
+            --btn-secondary-hover: #3a455c;
+            --success-bg: #1e3a2f;
+            --success-text: #7bdfb2;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        /* header */
+        .header {
+            text-align: center;
+            margin-bottom: 2.5rem;
+        }
+        .header h1 {
+            font-size: 2.2rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, var(--accent), #3b8db0);
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+            letter-spacing: -0.3px;
+            margin-bottom: 0.5rem;
+        }
+        .badge {
+            display: inline-block;
+            background: var(--accent-soft);
+            padding: 0.25rem 1rem;
+            border-radius: 40px;
+            font-size: 0.8rem;
+            font-weight: 500;
+            color: var(--accent);
+            margin-top: 0.5rem;
+        }
+        .sub {
+            color: var(--text-muted);
+            max-width: 600px;
+            margin: 0.75rem auto 0;
+            font-size: 1rem;
+        }
+
+        /* карточка инструментов */
+        .toolbar {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 1rem;
+            background: var(--card-bg);
+            padding: 0.8rem 1.5rem;
+            border-radius: 60px;
+            margin-bottom: 2rem;
+            box-shadow: var(--step-shadow);
+            border: 1px solid var(--border-light);
+        }
+        .actions {
+            display: flex;
+            gap: 0.75rem;
+            flex-wrap: wrap;
+        }
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 0.5rem 1rem;
+            border-radius: 40px;
+            font-weight: 500;
+            font-size: 0.85rem;
+            font-family: inherit;
+            background: var(--btn-secondary-bg);
+            border: none;
+            color: var(--text-primary);
+            cursor: pointer;
+            transition: all 0.2s;
+            border: 1px solid transparent;
+        }
+        .btn i {
+            font-size: 0.9rem;
+        }
+        .btn-primary {
+            background: var(--accent);
+            color: white;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+        }
+        .btn-primary:hover {
+            background: var(--accent-hover);
+            transform: translateY(-1px);
+        }
+        .btn-secondary:hover {
+            background: var(--btn-secondary-hover);
+            transform: translateY(-1px);
+        }
+        .darkmode-btn {
+            background: var(--accent-soft);
+            color: var(--accent);
+        }
+        .darkmode-btn:hover {
+            background: var(--accent);
+            color: white;
+        }
+
+        /* прогресс-бар */
+        .progress-section {
+            background: var(--card-bg);
+            border-radius: 28px;
+            padding: 1.4rem 1.8rem;
+            margin-bottom: 2rem;
+            box-shadow: var(--step-shadow);
+            border: 1px solid var(--border-light);
+        }
+        .progress-header {
+            display: flex;
+            justify-content: space-between;
+            font-weight: 500;
+            margin-bottom: 0.75rem;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+        .progress-stats {
+            font-size: 0.9rem;
+            background: var(--accent-soft);
+            padding: 0.2rem 0.8rem;
+            border-radius: 30px;
+            color: var(--accent);
+        }
+        .progress-bar-container {
+            background: var(--progress-bg);
+            border-radius: 30px;
+            height: 10px;
+            overflow: hidden;
+            margin: 0.5rem 0 0.2rem;
+        }
+        .progress-fill {
+            width: 0%;
+            height: 100%;
+            background: linear-gradient(90deg, var(--accent), #5fa7c2);
+            border-radius: 30px;
+            transition: width 0.3s ease;
+        }
+        .congrats-message {
+            margin-top: 1rem;
+            background: var(--success-bg);
+            border-radius: 20px;
+            padding: 0.8rem 1rem;
+            text-align: center;
+            font-weight: 500;
+            color: var(--success-text);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            font-size: 0.9rem;
+        }
+        .congrats-message.show {
+            display: flex;
+        }
+
+        /* Список шагов */
+        .steps-list {
+            display: flex;
+            flex-direction: column;
+            gap: 1.25rem;
+        }
+        .step-card {
+            background: var(--card-bg);
+            border-radius: 28px;
+            padding: 1.3rem 1.5rem;
+            border: 1px solid var(--border-light);
+            transition: all 0.2s;
+            box-shadow: var(--step-shadow);
+            display: flex;
+            gap: 1rem;
+            align-items: flex-start;
+        }
+        .step-card:hover {
+            transform: translateY(-2px);
+            border-color: var(--accent);
+            box-shadow: 0 12px 22px rgba(0, 0, 0, 0.08);
+        }
+        .step-check {
+            margin-top: 0.2rem;
+        }
+        .step-check input {
+            width: 22px;
+            height: 22px;
+            cursor: pointer;
+            accent-color: var(--accent);
+            transition: 0.1s;
+        }
+        .step-content {
+            flex: 1;
+        }
+        .step-title {
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 0.5rem;
+        }
+        .step-number {
+            background: var(--accent-soft);
+            width: 28px;
+            height: 28px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 30px;
+            font-size: 0.8rem;
+            font-weight: 700;
+            color: var(--accent);
+        }
+        .step-name {
+            font-size: 1.2rem;
+            font-weight: 600;
+            letter-spacing: -0.2px;
+        }
+        .step-desc {
+            color: var(--text-muted);
+            font-size: 0.92rem;
+            margin-bottom: 0.6rem;
+            line-height: 1.45;
+        }
+        .step-tip {
+            background: var(--accent-soft);
+            border-radius: 16px;
+            padding: 0.4rem 0.8rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.75rem;
+            font-weight: 500;
+            color: var(--accent);
+            margin-top: 0.25rem;
+        }
+        .step-tip i {
+            font-size: 0.7rem;
+        }
+
+        footer {
+            margin-top: 3rem;
+            text-align: center;
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            border-top: 1px solid var(--border-light);
+            padding-top: 1.8rem;
+        }
+
+        @media (max-width: 650px) {
+            body {
+                padding: 1.2rem;
+            }
+            .step-card {
+                flex-direction: column;
+            }
+            .toolbar {
+                border-radius: 28px;
+                flex-direction: column;
+                align-items: stretch;
+            }
+            .actions {
+                justify-content: center;
+            }
+            .header h1 {
+                font-size: 1.7rem;
+            }
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <div class="header">
+        <h1>🧭 Пошаговая инструкция</h1>
+        <div class="badge">✨ Интерактивный how‑to гид</div>
+        <div class="sub">Создай современный веб‑проект: от идеи до публикации. Отмечай выполненные шаги — прогресс сохранится автоматически.</div>
+    </div>
+
+    <div class="toolbar">
+        <div class="actions">
+            <button class="btn btn-secondary" id="resetBtn"><i class="fas fa-undo-alt"></i> Сбросить прогресс</button>
+            <button class="btn btn-secondary" id="completeAllBtn"><i class="fas fa-check-double"></i> Завершить все шаги</button>
+        </div>
+        <button class="btn darkmode-btn" id="darkModeToggle"><i class="fas fa-moon"></i> Тёмная тема</button>
+    </div>
+
+    <div class="progress-section">
+        <div class="progress-header">
+            <span><i class="fas fa-list-check"></i> Ваш прогресс</span>
+            <span class="progress-stats" id="progressStats">0 / 6 шагов</span>
+        </div>
+        <div class="progress-bar-container">
+            <div class="progress-fill" id="progressFill"></div>
+        </div>
+        <div id="congratsMessage" class="congrats-message">
+            <i class="fas fa-trophy"></i> Поздравляем! Вы выполнили все шаги. Отличная работа! 🎉
+        </div>
+    </div>
+
+    <div class="steps-list" id="stepsContainer">
+        <!-- Шаг 1 -->
+        <div class="step-card" data-step="0">
+            <div class="step-check">
+                <input type="checkbox" class="step-checkbox" id="step0">
+            </div>
+            <div class="step-content">
+                <div class="step-title">
+                    <span class="step-number">1</span>
+                    <span class="step-name">🎯 Определить цели и требования проекта</span>
+                </div>
+                <div class="step-desc">
+                    Чётко сформулируйте, для кого сайт, какие задачи решает. Создайте структуру (wireframe), соберите контент и требования к функционалу.
+                </div>
+                <div class="step-tip"><i class="fas fa-lightbulb"></i> Совет: используйте mind map или Trello для визуализации задач.</div>
+            </div>
+        </div>
+        <!-- Шаг 2 -->
+        <div class="step-card" data-step="1">
+            <div class="step-check">
+                <input type="checkbox" class="step-checkbox" id="step1">
+            </div>
+            <div class="step-content">
+                <div class="step-title">
+                    <span class="step-number">2</span>
+                    <span class="step-name">🛠️ Настроить среду разработки</span>
+                </div>
+                <div class="step-desc">
+                    Установите редактор кода (VS Code), систему контроля версий Git. Настройте базовую структуру папок и подключите удобные расширения.
+                </div>
+                <div class="step-tip"><i class="fas fa-code-branch"></i> Git — твой друг: инициализируй репозиторий с самого начала.</div>
+            </div>
+        </div>
+        <!-- Шаг 3 -->
+        <div class="step-card" data-step="2">
+            <div class="step-check">
+                <input type="checkbox" class="step-checkbox" id="step2">
+            </div>
+            <div class="step-content">
+                <div class="step-title">
+                    <span class="step-number">3</span>
+                    <span class="step-name">📄 Создать HTML‑структуру</span>
+                </div>
+                <div class="step-desc">
+                    Напишите семантическую разметку: header, main, section, footer. Добавьте базовый контент и адаптивные метатеги.
+                </div>
+                <div class="step-tip"><i class="fas fa-tag"></i> Используйте валидную разметку — это улучшит SEO и доступность.</div>
+            </div>
+        </div>
+        <!-- Шаг 4 -->
+        <div class="step-card" data-step="3">
+            <div class="step-check">
+                <input type="checkbox" class="step-checkbox" id="step3">
+            </div>
+            <div class="step-content">
+                <div class="step-title">
+                    <span class="step-number">4</span>
+                    <span class="step-name">🎨 Оформить стили с помощью CSS</span>
+                </div>
+                <div class="step-desc">
+                    Примените Flexbox/Grid, создайте адаптивный дизайн, выберите цветовую схему. Добавьте анимации и тёмную/светлую тему при необходимости.
+                </div>
+                <div class="step-tip"><i class="fas fa-palette"></i> CSS-переменные облегчат поддержку и переключение тем.</div>
+            </div>
+        </div>
+        <!-- Шаг 5 -->
+        <div class="step-card" data-step="4">
+            <div class="step-check">
+                <input type="checkbox" class="step-checkbox" id="step4">
+            </div>
+            <div class="step-content">
+                <div class="step-title">
+                    <span class="step-number">5</span>
+                    <span class="step-name">⚡ Добавить интерактивность (JavaScript)</span>
+                </div>
+                <div class="step-desc">
+                    Реализуйте динамику: обработка событий, DOM-манипуляции, анимации, сохранение данных в localStorage. Сделайте интерфейс отзывчивым.
+                </div>
+                <div class="step-tip"><i class="fas fa-microchip"></i> Разбивайте код на функции — модульность важна!</div>
+            </div>
+        </div>
+        <!-- Шаг 6 -->
+        <div class="step-card" data-step="5">
+            <div class="step-check">
+                <input type="checkbox" class="step-checkbox" id="step5">
+            </div>
+            <div class="step-content">
+                <div class="step-title">
+                    <span class="step-number">6</span>
+                    <span class="step-name">🚀 Протестировать и опубликовать проект</span>
+                </div>
+                <div class="step-desc">
+                    Проверьте кроссбраузерность, скорость загрузки, исправьте баги. Задеплойте на GitHub Pages, Netlify или Vercel. Готово!
+                </div>
+                <div class="step-tip"><i class="fas fa-globe"></i> После публикации проверьте консоль на ошибки — важный финальный шаг.</div>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <i class="fas fa-save"></i> Прогресс автоматически сохраняется в браузере • Следуй шагам и создавай крутые проекты
+    </footer>
+</div>
+
+<script>
+    (function() {
+        // Конфигурация
+        const TOTAL_STEPS = 6;
+        const STORAGE_KEY = 'howto_checklist_steps';
+        const DARK_MODE_KEY = 'howto_darkmode';
+
+        // DOM элементы
+        const checkboxes = document.querySelectorAll('.step-checkbox');
+        const progressFill = document.getElementById('progressFill');
+        const progressStats = document.getElementById('progressStats');
+        const congratsDiv = document.getElementById('congratsMessage');
+        const resetBtn = document.getElementById('resetBtn');
+        const completeAllBtn = document.getElementById('completeAllBtn');
+        const darkModeToggle = document.getElementById('darkModeToggle');
+
+        // Инициализация массива состояний (true/false)
+        let stepStates = new Array(TOTAL_STEPS).fill(false);
+
+        // Функция сохранения в localStorage
+        function saveStatesToLocal() {
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(stepStates));
+        }
+
+        // Загрузить состояния из localStorage
+        function loadStatesFromLocal() {
+            const saved = localStorage.getItem(STORAGE_KEY);
+            if (saved) {
+                try {
+                    const parsed = JSON.parse(saved);
+                    if (Array.isArray(parsed) && parsed.length === TOTAL_STEPS) {
+                        stepStates = parsed;
+                    } else {
+                        stepStates = new Array(TOTAL_STEPS).fill(false);
+                    }
+                } catch(e) {
+                    stepStates = new Array(TOTAL_STEPS).fill(false);
+                }
+            } else {
+                stepStates = new Array(TOTAL_STEPS).fill(false);
+            }
+            // синхронизируем checkboxes с массивом
+            for (let i = 0; i < checkboxes.length; i++) {
+                if (checkboxes[i]) {
+                    checkboxes[i].checked = stepStates[i];
+                }
+            }
+        }
+
+        // Обновить визуал прогресса и поздравление
+        function updateProgressUI() {
+            const completedCount = stepStates.filter(state => state === true).length;
+            const percent = (completedCount / TOTAL_STEPS) * 100;
+            progressFill.style.width = `${percent}%`;
+            progressStats.innerText = `${completedCount} / ${TOTAL_STEPS} шагов`;
+            
+            // Показываем/скрываем поздравление
+            if (completedCount === TOTAL_STEPS) {
+                congratsDiv.classList.add('show');
+                // Небольшая "пульсация" для поздравления (опционально)
+            } else {
+                congratsDiv.classList.remove('show');
+            }
+        }
+
+        // Пересчитать прогресс и сохранить состояния + UI
+        function refreshAndSave() {
+            // Обновляем stepStates из чекбоксов (на случай, если вызываем извне)
+            for (let i = 0; i < checkboxes.length; i++) {
+                stepStates[i] = checkboxes[i].checked;
+            }
+            saveStatesToLocal();
+            updateProgressUI();
+        }
+
+        // Обработчик изменения любого чекбокса
+        function attachCheckboxListeners() {
+            for (let i = 0; i < checkboxes.length; i++) {
+                const cb = checkboxes[i];
+                cb.addEventListener('change', function(e) {
+                    stepStates[i] = cb.checked;
+                    saveStatesToLocal();
+                    updateProgressUI();
+                });
+            }
+        }
+
+        // Сброс прогресса (все false)
+        function resetProgress() {
+            for (let i = 0; i < checkboxes.length; i++) {
+                checkboxes[i].checked = false;
+                stepStates[i] = false;
+            }
+            saveStatesToLocal();
+            updateProgressUI();
+            // небольшая обратная связь
+            showTemporaryMessage('Прогресс сброшен', '#resetBtn');
+        }
+
+        // Отметить все шаги как выполненные
+        function completeAllSteps() {
+            for (let i = 0; i < checkboxes.length; i++) {
+                checkboxes[i].checked = true;
+                stepStates[i] = true;
+            }
+            saveStatesToLocal();
+            updateProgressUI();
+            showTemporaryMessage('Все шаги отмечены! 🎉', '#completeAllBtn');
+        }
+
+        // Вспомогательная мини-подсказка (мигание кнопки)
+        function showTemporaryMessage(text, btnSelector) {
+            const btn = document.querySelector(btnSelector);
+            if (!btn) return;
+            const originalText = btn.innerHTML;
+            const originalWidth = btn.offsetWidth;
+            btn.style.transition = 'all 0.1s';
+            btn.style.backgroundColor = 'var(--accent)';
+            btn.style.color = 'white';
+            setTimeout(() => {
+                btn.style.backgroundColor = '';
+                btn.style.color = '';
+            }, 300);
+        }
+
+        // ----- Тёмная тема -----
+        function initDarkMode() {
+            const savedTheme = localStorage.getItem(DARK_MODE_KEY);
+            if (savedTheme === 'dark') {
+                document.body.classList.add('dark');
+                updateDarkModeIcon(true);
+            } else {
+                document.body.classList.remove('dark');
+                updateDarkModeIcon(false);
+            }
+        }
+
+        function updateDarkModeIcon(isDark) {
+            const icon = darkModeToggle.querySelector('i');
+            if (isDark) {
+                icon.className = 'fas fa-sun';
+                darkModeToggle.innerHTML = '<i class="fas fa-sun"></i> Светлая тема';
+            } else {
+                icon.className = 'fas fa-moon';
+                darkModeToggle.innerHTML = '<i class="fas fa-moon"></i> Тёмная тема';
+            }
+        }
+
+        function toggleDarkMode() {
+            const isDarkNow = document.body.classList.toggle('dark');
+            if (isDarkNow) {
+                localStorage.setItem(DARK_MODE_KEY, 'dark');
+                updateDarkModeIcon(true);
+            } else {
+                localStorage.setItem(DARK_MODE_KEY, 'light');
+                updateDarkModeIcon(false);
+            }
+        }
+
+        // Загружаем состояния, инициализируем, обновляем UI
+        function init() {
+            loadStatesFromLocal();      // загружаем состояния, синхронизируем checkboxes
+            attachCheckboxListeners();  // слушаем изменения после загрузки
+            updateProgressUI();         // отображаем прогресс и поздравление
+            
+            // кнопки управления
+            if (resetBtn) resetBtn.addEventListener('click', resetProgress);
+            if (completeAllBtn) completeAllBtn.addEventListener('click', completeAllSteps);
+            if (darkModeToggle) darkModeToggle.addEventListener('click', toggleDarkMode);
+            
+            initDarkMode();
+        }
+
+        // Дополнительная защита: если по какой-то причине количество чекбоксов не совпадает с TOTAL_STEPS,
+        // но у нас в разметке ровно 6, всё хорошо.
+        if (checkboxes.length !== TOTAL_STEPS) {
+            console.warn('Количество шагов не совпадает, но структура валидна');
+        }
+        
+        init();
+    })();
+</script>
+</body>
+</html>
